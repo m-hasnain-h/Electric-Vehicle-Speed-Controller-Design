@@ -1,6 +1,6 @@
 # BLDC motor speed control in Simulink
 
-This repository documents **the MATLAB and Simulink motor-control workstream** of the first-prize GIK Institute final-year project **Design of an Electric Vehicle Motor Controller with an Integrated Optical Sensor Network**. The full team project built and demonstrated a physical electronic speed controller (ESC) for a 500 W, three-phase BLDC motor, integrated it with an optical sensor network, and tested the prototype on the bench. The team collaborated with the National Institute of Electronics (NIE) on motor sourcing, PCB fabrication, and testing.
+This repository documents **the MATLAB and Simulink motor-control workstream** of my GIK Institute final year design project **Design of an Electric Vehicle Motor Controller with an Integrated Optical Sensor Network** which also won first-prize. The full team project built and demonstrated a physical electronic speed controller (ESC) for a 500 W, three-phase BLDC motor, integrated it with an optical sensor network, and tested the prototype on the bench. The team collaborated with the National Institute of Electronics (NIE) on motor sourcing, PCB fabrication, and testing.
 
 ## The full prototype
 
