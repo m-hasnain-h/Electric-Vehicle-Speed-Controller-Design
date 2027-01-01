@@ -41,7 +41,8 @@ The files below cover the simulation workstream. The hardware photos and bench d
 | [Original BLDC project snapshot](models/bldc/BLDC.slx) | Original PID drive and the experimental fuzzy-logic blocks kept with the project |
 | [Early PI baseline](models/bldc/BLDC_PI_Baseline.slx) | Earlier BLDC simulation with proportional and integral control |
 | [Field-oriented control](models/foc/BLDC_FOC.slx) | Clarke and Park transforms, current and speed loops, and a PMSM drive model |
-| [Vehicle-level model](models/vehicle/ev.slx) | Battery, brushed DC motor, H-bridge, driver, and drivetrain |
+| [Vehicle speed control and spike rejection](models/vehicle/README.md) | Repaired R2026b vehicle model with sampled PI control and a repeatable driving-command spike test |
+| [Original vehicle model](models/vehicle/ev.slx) | Archived Simulation 2.0 drivetrain and driver model |
 
 ## Run the migrated PID model
 
@@ -69,11 +70,15 @@ At a 25 rad/s speed reference, the project report describes the nominal PID resp
 | --- | --- | --- |
 | ![Nominal PID speed response](docs/figures/pid-nominal-speed.png) | ![PID speed response during surge](docs/figures/pid-surge-speed.png) | ![Fuzzy speed response during surge](docs/figures/fuzzy-surge-speed.png) |
 
+## Vehicle simulation
+
+The repaired [Simulation 2.0 model](models/vehicle/README.md) retains the original Simscape drivetrain and replaces its longitudinal driver. In the 54-second test, command conditioning reduced the peak command error during ten injected spikes from **19.40 to 0.20 km/h**. Vehicle-speed RMSE decreased from **3.300 to 3.153 km/h**.
+
 ## MATLAB requirements
 
 The motor-control models were saved in R2022a and the vehicle model in R2020a. The original motor-control models use Simulink and Specialized Power Systems blocks. The BLDC model also uses Fuzzy Logic Toolbox, and the FOC model references Motor Control Blockset. The original BLDC file contains Windows paths for its two FIS files, which are included alongside it.
 
-[MathWorks removed Specialized Power Systems in R2026a](https://www.mathworks.com/help/simscape-electrical/ug/upgrade-sps-models-to-use-simscape-blocks.html). The original files are included for reference and legacy-release testing. The plots above are from the project archive. The saved BLDC snapshot routes PID into the inverter. Its fuzzy logic blocks and disturbance sources do not form the closed-loop experiment shown in the archived fuzzy plot, so the R2026b run reproduces only the active PID circuit. The FOC and vehicle models are archived examples.
+[MathWorks removed Specialized Power Systems in R2026a](https://www.mathworks.com/help/simscape-electrical/ug/upgrade-sps-models-to-use-simscape-blocks.html). The original files are included for reference and legacy-release testing. The plots above are from the project archive. The saved BLDC snapshot routes PID into the inverter. Its fuzzy logic blocks and disturbance sources do not form the closed-loop experiment shown in the archived fuzzy plot, so the R2026b run reproduces only the active PID circuit. The FOC model and the original vehicle file are archived examples.
 
 ## Credits
 
