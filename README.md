@@ -2,21 +2,6 @@
 
 This repository documents **the MATLAB and Simulink motor-control workstream** of the first-prize GIK Institute final-year project **Design of an Electric Vehicle Motor Controller with an Integrated Optical Sensor Network**. The full team project built and demonstrated a physical electronic speed controller (ESC) for a 500 W, three-phase BLDC motor, integrated it with an optical sensor network, and tested the prototype on the bench. The team collaborated with the National Institute of Electronics (NIE) on motor sourcing, PCB fabrication, and testing.
 
-## Featured simulation · EV speed control with spike rejection
-
-The repaired [Simulation 2.0 model](models/vehicle/README.md) retains the original Simscape drivetrain and adds a 50 Hz longitudinal PI driver with speed-command filtering. Both runs use the same 54-second drive cycle and ten injected spikes in the requested speed.
-
-| Measured result | Protection off | Protection on |
-| --- | ---: | ---: |
-| Peak command error during spikes | 19.40 km/h | **0.20 km/h** |
-| Vehicle speed RMSE | 3.300 km/h | **3.153 km/h** |
-
-![Speed-command spikes and simulated vehicle response with protection on and off](docs/figures/vehicle-spike-rejection.png)
-
-The filter removed most of the short command error. The simulated vehicle's tracking improved modestly, and it still slowed too gradually on the final segment.
-
-![Simulink diagram showing the speed command, PI driver, H-bridge, drivetrain, and vehicle-speed feedback](docs/figures/vehicle-simulink-diagram.png)
-
 ## The full prototype
 
 | Subsystem | What the team built |
@@ -84,6 +69,21 @@ At a 25 rad/s speed reference, the project report describes the nominal PID resp
 | [Nominal PID response](docs/figures/pid-nominal-speed.png) | [PID response during surge](docs/figures/pid-surge-speed.png) | [Fuzzy response during surge](docs/figures/fuzzy-surge-speed.png) |
 | --- | --- | --- |
 | ![Nominal PID speed response](docs/figures/pid-nominal-speed.png) | ![PID speed response during surge](docs/figures/pid-surge-speed.png) | ![Fuzzy speed response during surge](docs/figures/fuzzy-surge-speed.png) |
+
+## Vehicle simulation
+
+The repaired [Simulation 2.0 model](models/vehicle/README.md) retains the original Simscape drivetrain and adds a 50 Hz longitudinal PI driver with speed-command filtering. Both runs use the same 54-second drive cycle and ten injected spikes in the requested speed.
+
+| Measured result | Protection off | Protection on |
+| --- | ---: | ---: |
+| Peak command error during spikes | 19.40 km/h | **0.20 km/h** |
+| Vehicle speed RMSE | 3.300 km/h | **3.153 km/h** |
+
+![Speed-command spikes and simulated vehicle response with protection on and off](docs/figures/vehicle-spike-rejection.png)
+
+The filter removed most of the short command error. The simulated vehicle's tracking improved modestly, and it still slowed too gradually on the final segment.
+
+![Simulink diagram showing the speed command, PI driver, H-bridge, drivetrain, and vehicle-speed feedback](docs/figures/vehicle-simulink-diagram.png)
 
 ## MATLAB requirements
 
