@@ -2,6 +2,13 @@
 
 This repository documents **the MATLAB and Simulink motor-control workstream** of my GIK Institute final year design project **Design of an Electric Vehicle Motor Controller with an Integrated Optical Sensor Network** which also won first-prize. The full team project built and demonstrated a physical electronic speed controller (ESC) for a 500 W, three-phase BLDC motor, integrated it with an optical sensor network, and tested the prototype on the bench. The team collaborated with the National Institute of Electronics (NIE) on motor sourcing, PCB fabrication, and testing.
 
+### My contributions
+
+- Built MATLAB/Simulink models for BLDC motor speed control using PID, fuzzy logic, and field-oriented control (FOC).
+- Compared PID and fuzzy control under nominal and surge conditions, evaluating settling time, steady-state speed, and disturbance response.
+- Developed a vehicle-level Simscape model linking the driver, motor, inverter, drivetrain, and vehicle body.
+- Collected simulated and bench PWM data and compared decision-tree and random-forest classifiers for inverter gate signals.
+
 ## The full prototype
 
 | Subsystem | What the team built |
