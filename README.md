@@ -1,6 +1,37 @@
 # BLDC motor speed control in Simulink
 
-A final-year engineering project at Ghulam Ishaq Khan Institute of Engineering Sciences and Technology. The project explored motor speed control for electric vehicles through switching logic, inverter and motor simulation, and a comparison of PID and fuzzy logic speed control.
+This repository documents **the MATLAB and Simulink motor-control workstream** of the first-prize GIK Institute final-year project **Design of an Electric Vehicle Motor Controller with an Integrated Optical Sensor Network**. The full team project built and demonstrated a physical electronic speed controller (ESC) for a 500 W, three-phase BLDC motor, integrated it with an optical sensor network, and tested the prototype on the bench. The team collaborated with the National Institute of Electronics (NIE) on motor sourcing, PCB fabrication, and testing.
+
+## The full prototype
+
+| Subsystem | What the team built |
+| --- | --- |
+| Motor speed controller | A throttle input, microcontroller, PWM gate-driver board, and three-phase MOSFET inverter. The team developed a 100 W controller before scaling the design to the 500 W BLDC motor. |
+| Optical sensing over I²C | Two VL53L0X time-of-flight distance sensors and an MLX90614 infrared temperature sensor shared an Arduino I²C interface. The team bench-tested proximity-aware thermal shutdown with a relay. |
+| CAN sensing and speed measurement | An MCP2515-based CAN link carried signals from a flame sensor and light-dependent resistor for spark and flame detection experiments. An FC-33 optical sensor measured shaft RPM. |
+| Simulation and PWM experiments | Hasnain developed the PID, fuzzy logic, and field-oriented control Simulink models, compared PID and fuzzy responses, and evaluated machine-learning classifiers for PWM signals using simulated and bench data. |
+
+| Exhibition demo | Controller and motor assembly |
+| --- | --- |
+| <img src="docs/photos/exhibition-demo.jpg" width="340" alt="Hasnain at the exhibition with the project poster and electronic speed controller prototype"> | <img src="docs/photos/controller-prototype.jpg" width="300" alt="BLDC motor beside the prototype with labeled throttle, microcontroller, PWM driver, inverter, cooling fan, and sensor networks"> |
+
+### Bench results
+
+In the team's voltage sweep, the motor first turned at **24 V (500 RPM)** and reached **1,691 RPM at 36 V**. The plot and CSV come from the chart data embedded in the team's fourth project presentation. The switching waveforms also come from that presentation.
+
+![Bench measurements of applied voltage and motor RPM](docs/figures/hardware-voltage-rpm.png)
+
+[Bench measurements (CSV)](docs/data/hardware-voltage-rpm.csv) · [Measured switching waveforms](docs/figures/hardware-switching-waveforms.png)
+
+### First prize
+
+The team won first prize for the full motor-controller and optical sensor-network project.
+
+<img src="docs/photos/first-prize-award.jpg" width="850" alt="The project team receiving the first-prize award on stage at GIK Institute">
+
+## MATLAB and Simulink models
+
+The files below cover the simulation workstream. The hardware photos and bench data document how that work fit into the assembled team prototype.
 
 ![BLDC Simulink model](docs/figures/bldc-model.png)
 
