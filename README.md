@@ -93,4 +93,4 @@ The motor-control models were saved in R2022a and the vehicle model in R2020a. T
 
 ## Credits
 
-Muhammad Hasnain Haider, Muhammad Ali, and Muhammad Emad Raza. Supervised by Dr. Usman Habib and co-supervised by Engr. Abdul Hadi of the National Institute of Electronics.
+Muhammad Hasnain Haider, Muhammad Ali, and Muhammad Emad Raza. Supervised by Dr. Usman Habib (Associate Professor, GIKI) and co-supervised by Engr. Abdul Hadi (National Institute of Electronics).
