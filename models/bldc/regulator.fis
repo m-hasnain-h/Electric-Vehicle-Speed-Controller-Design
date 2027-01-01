@@ -1,0 +1,33 @@
+[System]
+Name='regulator'
+Type='mamdani'
+Version=2.0
+NumInputs=1
+NumOutputs=1
+NumRules=3
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='input1'
+Range=[0 100]
+NumMFs=3
+MF1='input_low':'trimf',[0 0 48]
+MF2='input_correct':'trimf',[0 48 100]
+MF3='input_high':'trimf',[48 100 100]
+
+[Output1]
+Name='output1'
+Range=[0 100]
+NumMFs=3
+MF1='output_low':'trimf',[0 0 48]
+MF2='output_correct':'trimf',[0 48 100]
+MF3='output_high':'trimf',[48 100 100]
+
+[Rules]
+1, 2 (1) : 1
+2, 2 (1) : 1
+3, 2 (1) : 1

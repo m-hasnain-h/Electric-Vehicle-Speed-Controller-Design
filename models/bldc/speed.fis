@@ -1,0 +1,33 @@
+[System]
+Name='speed'
+Type='mamdani'
+Version=2.0
+NumInputs=1
+NumOutputs=1
+NumRules=3
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='speed'
+Range=[0 25]
+NumMFs=3
+MF1='slow':'trimf',[0 0 12.5]
+MF2='correct':'trimf',[0 12.5 25]
+MF3='fast':'trimf',[12.5 25 25]
+
+[Output1]
+Name='voltage'
+Range=[-1 1]
+NumMFs=3
+MF1='low':'trimf',[-1 -1 0]
+MF2='correct':'trimf',[-1 0 1]
+MF3='high':'trimf',[0 1 1]
+
+[Rules]
+1, 2 (1) : 1
+2, 2 (1) : 1
+3, 2 (1) : 1
